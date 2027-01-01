@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --font-sans: "Heebo", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #000000;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    overflow: hidden;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ensure KaTeX math always renders cleanly LTR inside RTL Hebrew text */
+.math-inline {
+  display: inline-block;
+  direction: ltr;
+  unicode-bidi: isolate;
+  vertical-align: baseline;
+  margin-inline: 0.15em;
+}
+
+.math-inline .katex {
+  font-size: 1.06em;
+  color: #f8fafc;
+}
+
+.math-block {
+  direction: ltr;
+  unicode-bidi: isolate;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.85rem 1.25rem;
+  margin: 0.85rem 0;
+  border-radius: 0.75rem;
+  background-color: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  text-align: center;
+}
+
+.math-block .katex-display {
+  margin: 0;
+}
+
+.math-block .katex {
+  font-size: 1.32em;
+  color: #f8fafc;
+}
+
+#center-stage-split .math-block {
+  padding: 0.65rem 0.85rem;
+}
+
+#center-stage-split .math-block .katex {
+  font-size: 1.05em;
+}
+
+/* Compact math blocks for cognitive anchor sidebar */
+.anchor-math .math-block {
+  padding: 0.55rem 0.75rem;
+  margin: 0.45rem 0;
+  background-color: rgba(2, 6, 23, 0.65);
+}
+
+.anchor-math .math-block .katex {
+  font-size: 1.08em;
+}
+
+/* Subtle custom dark scrollbars inside panels */
+.classroom-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.classroom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.classroom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+.classroom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+/* Range input styling for calibration controls */
+input[type="range"].calibration-slider {
+  accent-color: #facc15;
+}
